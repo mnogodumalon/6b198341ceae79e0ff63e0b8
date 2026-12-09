@@ -1,0 +1,346 @@
+{
+  "appgroup_id": "6b198341ceae79e0ff63e0b8",
+  "appgroup_name": "Repertoire-Abstimmung",
+  "apps": {
+    "stueckliste": {
+      "app_id": "6b198327117871d29aefa869",
+      "name": "Stückliste",
+      "main": false,
+      "controls": {
+        "titel": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869/controls/titel",
+          "identifier": "titel",
+          "label": "Titel",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "komponist": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869/controls/komponist",
+          "identifier": "komponist",
+          "label": "Komponist",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "epoche": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869/controls/epoche",
+          "identifier": "epoche",
+          "label": "Epoche",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "renaissance": "Renaissance",
+            "barock": "Barock",
+            "klassik": "Klassik",
+            "romantik": "Romantik",
+            "moderne": "Moderne",
+            "zeitgenoessisch": "Zeitgenössisch"
+          },
+          "lookup_items": {
+            "renaissance": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Renaissance",
+              "translations": null
+            },
+            "barock": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Barock",
+              "translations": null
+            },
+            "klassik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Klassik",
+              "translations": null
+            },
+            "romantik": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Romantik",
+              "translations": null
+            },
+            "moderne": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Moderne",
+              "translations": null
+            },
+            "zeitgenoessisch": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Zeitgenössisch",
+              "translations": null
+            }
+          }
+        },
+        "schwierigkeit": {
+          "kind": "lookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869/controls/schwierigkeit",
+          "identifier": "schwierigkeit",
+          "label": "Schwierigkeit",
+          "type": "lookup",
+          "subtype": "select",
+          "fulltype": "lookup/select",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as single-select field in HTML pages.",
+          "required": false,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "leicht": "Leicht",
+            "mittel": "Mittel",
+            "schwer": "Schwer"
+          },
+          "lookup_items": {
+            "leicht": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Leicht",
+              "translations": null
+            },
+            "mittel": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Mittel",
+              "translations": null
+            },
+            "schwer": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Schwer",
+              "translations": null
+            }
+          }
+        }
+      }
+    },
+    "teilnahme": {
+      "app_id": "6b19832c470d3dc3592c7a69",
+      "name": "Teilnahme",
+      "main": false,
+      "controls": {
+        "vorname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19832c470d3dc3592c7a69/controls/vorname",
+          "identifier": "vorname",
+          "label": "Vorname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "nachname": {
+          "kind": "textcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19832c470d3dc3592c7a69/controls/nachname",
+          "identifier": "nachname",
+          "label": "Nachname",
+          "type": "string",
+          "subtype": "text",
+          "fulltype": "string/text",
+          "description": "A string value not longer than 4000 characters (or `null`/`None`).",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null
+        },
+        "stimmlage": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19832c470d3dc3592c7a69/controls/stimmlage",
+          "identifier": "stimmlage",
+          "label": "Stimmlage",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "sopran": "Sopran",
+            "alt": "Alt",
+            "tenor": "Tenor",
+            "bass": "Bass"
+          },
+          "lookup_items": {
+            "sopran": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Sopran",
+              "translations": null
+            },
+            "alt": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Alt",
+              "translations": null
+            },
+            "tenor": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Tenor",
+              "translations": null
+            },
+            "bass": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Bass",
+              "translations": null
+            }
+          }
+        }
+      }
+    },
+    "abstimmung": {
+      "app_id": "6b19833116c159815d00dd55",
+      "name": "Abstimmung",
+      "main": false,
+      "controls": {
+        "teilnahme": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19833116c159815d00dd55/controls/teilnahme",
+          "identifier": "teilnahme",
+          "label": "Teilnahme",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Teilnahme' with the id `6b19832c470d3dc3592c7a69` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b19832c470d3dc3592c7a69/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b19832c470d3dc3592c7a69/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b19832c470d3dc3592c7a69",
+          "on_delete": null
+        },
+        "stueck": {
+          "kind": "applookupselectcontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19833116c159815d00dd55/controls/stueck",
+          "identifier": "stueck",
+          "label": "Stück",
+          "type": "applookup",
+          "subtype": "select",
+          "fulltype": "applookup/select",
+          "description": "A reference to a LivingApp record from the target lookup app 'Stückliste' with the id `6b198327117871d29aefa869` (or `null`/`None`).\n\nThe field value will be a valid record URL in the form `https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869/records/<record-id>` (or `null`/`None`).\n\nWhen writing, either pass a record URL through exactly as this API returned it, or send the portable relative form `/apps/6b198327117871d29aefa869/records/<record-id>`. Other equivalent record-URL forms are accepted as well.\n\nDisplayed as single-select field in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": true,
+          "in_text": true,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_app": "https://my.living-apps.de/rest/v1/apps/6b198327117871d29aefa869",
+          "on_delete": null
+        },
+        "antwort": {
+          "kind": "lookupradiocontrol",
+          "url": "https://my.living-apps.de/rest/v1/apps/6b19833116c159815d00dd55/controls/antwort",
+          "identifier": "antwort",
+          "label": "Deine Antwort",
+          "type": "lookup",
+          "subtype": "radio",
+          "fulltype": "lookup/radio",
+          "description": "One selected option of multiple available options (or `null`/`None`).\n\nThe available options are defined in the `lookup_data` attribute of this control.\n\nThe field value will be the key in this `lookup_data` attribute (or `null`/`None`).\n\nDisplayed as radio button fields in HTML pages.",
+          "required": true,
+          "in_list": true,
+          "in_mobile_list": false,
+          "in_text": false,
+          "in_structured_search": null,
+          "in_fulltext_search": true,
+          "in_expert_search": true,
+          "translations": null,
+          "lookup_data": {
+            "ja": "Ja",
+            "nein": "Nein",
+            "wenn_noetig": "Wenn nötig"
+          },
+          "lookup_items": {
+            "ja": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Ja",
+              "translations": null
+            },
+            "nein": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Nein",
+              "translations": null
+            },
+            "wenn_noetig": {
+              "kind": "lookupitem",
+              "url": null,
+              "label": "Wenn nötig",
+              "translations": null
+            }
+          }
+        }
+      }
+    }
+  },
+  "metadata": {
+    "apps_list": [
+      "Stückliste",
+      "Teilnahme",
+      "Abstimmung"
+    ]
+  }
+}

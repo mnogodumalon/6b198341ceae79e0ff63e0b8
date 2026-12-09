@@ -1,0 +1,181 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Kammerchor bekommt eine öffentliche Abstimmungsseite für das Repertoire der nächsten Saison. Alle Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück aus der Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Die Stückliste pflegt der Chor selbst; die Seite zeigt immer, was aktuell in der Tabelle steht. Alle Texte auf der Seite sind auf Deutsch.",
+    "outside_users": [
+      {
+        "who": "Sänger des Kammerchors",
+        "does": "tragen Namen und Stimmlage ein und antworten je Stück mit Ja, Nein oder Wenn nötig"
+      }
+    ],
+    "roles": [
+      "Chorleitung / Vorstand pflegt die Stückliste und wertet die Abstimmung aus",
+      "Sänger stimmen ohne Login ab"
+    ],
+    "main_tasks": [
+      "Kandidatenstücke pflegen",
+      "Sänger stimmen öffentlich über alle Stücke ab",
+      "Ja-Stimmen je Stück auswerten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Chorleitung / Vorstand",
+        "role": "datenverarbeitung",
+        "apps": [
+          "stueckliste",
+          "teilnahme",
+          "abstimmung"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [],
+  "public_pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "purpose": "Alle Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Alle Texte sind auf Deutsch.",
+      "designed": true,
+      "view": true,
+      "publish": true,
+      "lists": [
+        {
+          "entity": "stueckliste",
+          "columns": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ],
+          "filter": null,
+          "max_records": null
+        },
+        {
+          "entity": "abstimmung",
+          "columns": [
+            "stueck",
+            "antwort"
+          ],
+          "filter": {
+            "mode": "all",
+            "conditions": [
+              {
+                "field": "antwort",
+                "op": "eq",
+                "value": "ja"
+              }
+            ]
+          },
+          "max_records": null
+        }
+      ],
+      "creates": [
+        {
+          "entity": "teilnahme",
+          "fields": {
+            "vorname": "user",
+            "nachname": "user",
+            "stimmlage": "user"
+          },
+          "fixed": {},
+          "multiple": false,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        },
+        {
+          "entity": "abstimmung",
+          "fields": {
+            "teilnahme": "picked",
+            "stueck": "picked",
+            "antwort": "user"
+          },
+          "fixed": {},
+          "multiple": true,
+          "show_when": [],
+          "previews": [],
+          "derived": []
+        }
+      ],
+      "visitor_fields": [],
+      "page_sets": [],
+      "record_key": {},
+      "editable": {},
+      "edit_own": false,
+      "link_param": null,
+      "door_per_record": null,
+      "vote": {
+        "voter": {
+          "entity": "teilnahme",
+          "ref": "teilnahme",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "names": [
+            "vorname",
+            "nachname"
+          ],
+          "required": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "deviceField": null,
+          "keyField": null
+        },
+        "option": {
+          "entity": "stueckliste",
+          "parentRef": null,
+          "start": null,
+          "end": null
+        },
+        "answer": {
+          "entity": "abstimmung",
+          "optionRef": "stueck",
+          "parentRef": null,
+          "choice": "antwort",
+          "names": [],
+          "fields": [],
+          "deviceField": null,
+          "keyField": null,
+          "listed": true
+        },
+        "yes": "ja",
+        "maybe": "wenn_noetig",
+        "parent": null
+      },
+      "entry": null,
+      "brief": "# Public page `repertoire-abstimmung` — you draw its view\nAlle Sänger öffnen denselben Link, tragen Vorname, Nachname und Stimmlage ein und antworten für jedes Stück der aktuellen Stückliste mit Ja, Nein oder Wenn nötig. Die Seite zeigt je Stück, wie viele mit Ja gestimmt haben, aber nicht wer. Alle Texte sind auf Deutsch.\n\n## Your hook — everything the page DOES is in it\n`import { useRepertoireAbstimmungPage } from '@/lib/journey/pages/RepertoireAbstimmung';` then `const page = useRepertoireAbstimmungPage();` — reading the records, the visitor's input, the choices, the checks of the plan, the draft, the send and what was sent are GENERATED from the plan. You write ONLY how the page looks and what it says: `src/pages/public/RepertoireAbstimmungView.tsx` with `export default function RepertoireAbstimmungView()`. Nothing else, no surface fragment — the page's declaration comes from the plan.\n- The types: `.lane-context.md` → „Designed page hooks“ (`RepertoireAbstimmungPage` and the view models it returns).\n- The reference: `src/components/public/DesignedVote.tsx` draws the same hook today and stays the page when your view fails its gates. Read it for HOW each part is wired (which block, which prop); make the page better for this visitor and this purpose, never different in what it does.\n- `page.state`: loading · unavailable · missing-link (opened without its link) · empty · open · sent · closed — every state gets its own screen with a sentence for the visitor; `page.retry()` after unavailable.\n- `page.heading`, `page.lead` (the owner's words), `page.facts` (what the page says about its record) — and `page.vote` — the options, the counts, the visitor's answers and the send.\n\n## Rules\n- Never `page.base.port`, never create/update/delete, never fetch, never `@/lib/publicClient`, never useStepForm/useJourneySubmit/useLiveList/useRecordSearch/usePublicPage — check-public refuses them next to the hook.\n- No checks of your own: the hook's send refuses what the plan forbids and names the reason; show it where the reference shows it. A rule from the purpose that the hook does not hold is NOT yours to add — say nothing about it.\n- Every control a thumb presses — button, chip, radio, checkbox, stepper, a map's own controls — has a label and a hit area of at least 44 × 44 px (`min-h-11 min-w-11`); a 28 px radio is a miss on a phone.\n- The words are in the app's language, short, for a visitor who sees this page once.\n- Last step: `node scripts/check-staging.mjs .public-staging/RepertoireAbstimmungView.tsx` must print `check-staging: OK`.\n"
+    }
+  ],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Liste der Kandidatenstücke selbst pflegen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Ergebnisse je Stück auswerten (Verteilung der Antworten)",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {},
+  "dashboard": {
+    "focus": [
+      "Ja-Stimmen je Stück als Rangliste",
+      "Anzahl Teilnehmer insgesamt",
+      "Stimmen je Stimmlage"
+    ],
+    "hints": [
+      "Antworten Ja, Nein und Wenn nötig je Stück vergleichen",
+      "Stücke ohne Stimmen erkennen"
+    ],
+    "views": [],
+    "writes": [],
+    "wishes": []
+  }
+}

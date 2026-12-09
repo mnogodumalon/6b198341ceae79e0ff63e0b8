@@ -1,0 +1,22 @@
+{
+  "entities": {
+    "Stückliste": {
+      "placeholders_set": 3,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten ohne numerische Felder oder Datumspaare, daher keine Formeln und keine sinnvollen Standardwerte."
+    },
+    "Teilnahme": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Namens- und Stimmlagenfelder ohne numerische Berechnungsgrundlage gibt, und kein Standardwert, da keine Startstatus- oder Datumsfelder vorhanden sind."
+    },
+    "Abstimmung": {
+      "placeholders_set": 2,
+      "defaults_keys": [],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es nur Verknüpfungen und eine Antwortauswahl ohne numerische Felder gibt, und kein Standardwert, weil die Antwort bewusst gewählt werden soll."
+    }
+  }
+}

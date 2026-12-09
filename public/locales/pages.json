@@ -1,0 +1,28 @@
+{
+  "pages": {
+    "en": {
+      "Alle Stücke zeigen": "Show all pieces",
+      "Die Stückliste ist leer — sobald Stücke drinstehen, erscheinen sie auf der Abstimmungsseite.": "The piece list is empty — once pieces are added, they will appear on the voting page.",
+      "Erstes Stück aufnehmen": "Add first piece",
+      "Es gibt Stimmen, aber noch kein Stück mit einem Ja.": "There are votes, but no piece with a yes yet.",
+      "Ja": "Yes",
+      "Jedes Stück hat Stimmen — vorn: {0}": "Every piece has votes — leading: {0}",
+      "Keine Stücke in dieser Ansicht.": "No pieces in this view.",
+      "Link für den Chor": "Link for the choir",
+      "Nein": "No",
+      "Noch hat niemand abgestimmt — teile den Link mit dem Chor.": "Nobody has voted yet — share the link with the choir.",
+      "Noch keine Stücke in der Liste — fang mit dem ersten Kandidaten an.": "No pieces in the list yet — start with the first candidate.",
+      "Noch keine Stücke in der Liste.": "No pieces in the list yet.",
+      "Noch ohne Stimmen": "No votes yet",
+      "Ohne Stimmen": "No votes",
+      "Rangliste der Stücke": "Ranking of pieces",
+      "Stimmlage": "Voice part",
+      "Stück hinzufügen": "Add piece",
+      "Teilnehmer": "Participants",
+      "Teilnehmer je Stimmlage": "Participants by voice part",
+      "Wenn nötig": "If needed",
+      "{0} liegt mit {1} Ja-Stimmen vorn.": "{0} is leading with {1} yes votes."
+    }
+  },
+  "v": 1
+}

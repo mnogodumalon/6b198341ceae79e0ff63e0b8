@@ -1,0 +1,15 @@
+{
+  "StuecklisteDialog.tsx": {
+    "titel": "z. B. Eroica",
+    "komponist": "z. B. Beethoven",
+    "epoche": "z. B. Barock, Romantik"
+  },
+  "TeilnahmeDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Müller"
+  },
+  "AbstimmungDialog.tsx": {
+    "teilnahme": "Welche Teilnahme?",
+    "stueck": "Welches Stück?"
+  }
+}
