@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "repertoire-abstimmung",
+      "component": "RepertoireAbstimmungView",
+      "title": "Repertoire-Abstimmung für die nächste Saison",
+      "endpoints": [
+        {
+          "entity": "stueckliste",
+          "op": "list",
+          "fields": [
+            "titel",
+            "komponist",
+            "epoche",
+            "schwierigkeit"
+          ]
+        },
+        {
+          "entity": "abstimmung",
+          "op": "list",
+          "fields": [
+            "stueck",
+            "antwort"
+          ],
+          "scope": "r.v_antwort == 'ja'",
+          "scope_description": "Deine Antwort ist „Ja“"
+        },
+        {
+          "entity": "teilnahme",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "stimmlage"
+          ],
+          "typed": [
+            "vorname",
+            "stimmlage"
+          ]
+        },
+        {
+          "entity": "abstimmung",
+          "op": "create",
+          "fields": [
+            "teilnahme",
+            "stueck",
+            "antwort"
+          ],
+          "typed": [
+            "antwort"
+          ]
+        }
+      ]
+    }
+  ]
+}
